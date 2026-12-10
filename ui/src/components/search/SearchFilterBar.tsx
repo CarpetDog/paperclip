@@ -44,7 +44,7 @@ export interface SearchFilterDataProps {
 
 // Non-terminal statuses — the single-click "Open items" preset from wireframe screen 2.
 const OPEN_STATUS_PRESET: IssueDisplayStatus[] = ISSUE_DISPLAY_STATUSES.filter(
-  (status) => status !== "done" && status !== "cancelled",
+  (status) => status !== "done" && status !== "cancelled" && status !== "monitoring" && status !== "in_review",
 );
 
 function humanize(value: string): string {
@@ -72,7 +72,9 @@ export function buildSearchFilterOptions({
   labels,
   currentUserId,
 }: SearchFilterDataProps): SearchFilterOptionGroups {
-  const status: FilterMenuOption[] = ISSUE_DISPLAY_STATUSES.map((value) => ({
+  const status: FilterMenuOption[] = ISSUE_DISPLAY_STATUSES.filter(
+    (s) => s !== "monitoring" && s !== "in_review",
+  ).map((value) => ({
     value,
     label: humanize(value),
     icon: <StatusIcon status={value} />,

@@ -136,7 +136,7 @@ function findIssuesScrollContainer(element: HTMLElement | null): HTMLElement | n
   }
   return null;
 }
-const boardIssueStatuses = [...ISSUE_STATUSES, "monitoring"] as const;
+const boardIssueStatuses = [...ISSUE_STATUSES] as const;
 const issueStatusLabels: Record<IssueDisplayStatus, string> = {
   backlog: "Backlog",
   todo: "Todo",

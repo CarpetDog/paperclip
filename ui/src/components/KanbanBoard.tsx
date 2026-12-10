@@ -44,8 +44,6 @@ export const boardStatuses = [
   "backlog",
   "todo",
   "in_progress",
-  "monitoring",
-  "in_review",
   "blocked",
   "done",
   "cancelled",
